@@ -1,0 +1,114 @@
+
+#field,#world,#hud{position:absolute;inset:0;overflow:hidden}
+#field{background:#080e16}
+#world{cursor:crosshair}
+#world canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+#hud{pointer-events:none;font-variant-numeric:tabular-nums;font-size:14px}
+#hud :is(button,.mapbox,.dock,.ingame-tools,#store,#stats){pointer-events:auto}
+.tally,.dock,#stats,#store,#lost,#activity,#buynow{position:absolute;left:50%;transform:translateX(-50%)}
+.tally,.ingame-tools,.legend,#allies,.dock,.powers,.gauges>div,.slots,.owned,#owned,#filters,#goldbutton{display:flex;align-items:center}
+.tally{top:0;min-width:214px;justify-content:center;gap:16px;padding:8px 22px;background:linear-gradient(#0b141cf7,#0a1017e6);border:1px solid #ae8d5e;border-top:none;box-shadow:0 4px 18px #04071088;font:600 19px var(--serif)}
+.tally time{font:600 15px "Segoe UI",sans-serif;min-width:83px;letter-spacing:.08em;text-align:center;padding:2px 12px;border:solid var(--thin);border-width:0 1px}
+.tally strong{min-width:24px;text-align:center}
+#blue{color:var(--blue)}#red{color:var(--red)}
+.ingame-tools{position:absolute;right:16px;top:14px;padding:4px 9px 4px 14px;gap:6px;font-size:12px;color:#c0e9ce}
+#latency{margin-right:5px}
+#allies{position:absolute;left:16px;top:14px;gap:7px}
+#allies>div{position:relative;width:48px;height:52px;background:#0d1119;border:1px solid #ab8b58;box-shadow:0 3px 6px #0008}
+#allies .portrait{width:100%;display:block}
+#allies i{height:4px;display:block;background:#74e39c}
+#allies b:not(:empty){position:absolute;inset:0;display:grid;place-items:center;font-size:16px;background:#050d15ab}
+#feed{position:absolute;right:17px;top:70px;text-align:right;font-size:13px}
+#feed>div{margin:0 0 3px auto;padding:4px 9px;width:fit-content;background:#080d16ce;border-right:2px solid #bba26b}
+#activity:not(:empty),#lost,#buynow{background:#060d15dc;color:var(--gold);text-align:center;padding:8px 18px;border:1px solid #856740;box-shadow:0 3px 10px #0005}
+#activity{top:16%;font-size:16px}
+#lost{top:27%;display:none}
+.disconnected #lost{display:block}
+#buynow{bottom:157px;font-size:13px}
+.legend{position:absolute;bottom:16px;left:15px;color:#cbd1d2;gap:5px;font-size:12px;padding:5px 9px;background:#07121bc2}
+.legend span{color:var(--gold)}
+.mapbox{position:absolute;bottom:14px;right:14px;padding:6px;cursor:crosshair}
+#mini{display:block;width:clamp(147px,15vw,247px)}
+.dock{bottom:14px;gap:16px;padding:13px 18px;border-color:#baa170;box-shadow:inset 0 0 0 3px #080d16,inset 0 0 0 4px #aa874f6e,0 4px 24px #03070bd1}
+.face{position:relative;width:67px;height:67px;border:1px solid #bf9b54;background:#080e12}
+.face>.portrait{width:100%}
+.face b{position:absolute;bottom:-7px;right:-7px;background:#0d1620;border:1px solid #b18e4f;min-width:23px;line-height:22px;text-align:center;color:#ffda80;font-size:13px}
+.gauges{width:160px}
+.gauges>div{background:#06090c;position:relative;height:19px;margin:4px 0;border:1px solid #493f32;justify-content:center}
+.gauges i{position:absolute;inset:0;width:0;background:linear-gradient(#61c987,#308251);transition:width .1s}
+.gauges .mp i{background:linear-gradient(#559be7,#2655a8)}
+.gauges .xp{height:6px;margin-bottom:0}
+.gauges .xp i{background:#eec166}
+.gauges span{z-index:1;font-size:11px;font-weight:bold;letter-spacing:.04em;text-shadow:0 1px 3px #000}
+.powers{gap:8px}
+.ability{position:relative;text-align:center}
+.ability .glyph{width:50px;height:50px}
+.ability kbd{left:50%;transform:translateX(-50%);padding:0 4px;text-transform:uppercase;line-height:14px;font-size:10px}
+.ability b:not(:empty){position:absolute;inset:0;display:grid;place-items:center;background:#050a10d9;font-weight:600;font-size:14px}
+.ability button{position:absolute;bottom:calc(100% + 6px);left:calc(50% - 12px);width:24px;height:24px;background:#eec171;border:1px solid #fff3ba;color:#1b1004;font:bold 18px Georgia;box-shadow:0 0 12px #eba33182,0 0 0 2px #322617}
+.rank{display:block;margin:10px 0 0 3px;color:#ebc678;letter-spacing:3px;font-size:6px;height:7px}
+.tip{position:absolute;display:none;bottom:calc(100% + 35px);left:50%;transform:translateX(-50%);text-align:left;line-height:1.4;width:232px;background:#0b111af5;padding:13px;border:1px solid #a1844a;font-size:13px}
+.tip strong{color:var(--gold)}
+.tip p{margin:4px 0}
+.tip small{letter-spacing:.07em}
+.ability:hover .tip{display:block}
+.wallet{width:158px}
+#goldbutton{background:#35291775;border:1px solid #906d3c;color:#ffdb8e;gap:9px;width:100%;height:30px}
+#goldbutton:hover{background:#78592177}
+.slots{gap:2px;margin-top:6px}
+.slots i{width:26px;height:26px;background:#080f16;box-shadow:inset 0 0 0 1px #625238;display:inline-block}
+#pack i{width:26px;height:auto;aspect-ratio:1}
+.itemicon{image-rendering:pixelated;width:100%;display:block}
+#stats,#store{top:49%;transform:translate(-50%,-50%);width:min(96vw,950px);padding:24px 30px;max-height:94vh;overflow:auto;box-shadow:0 0 0 120vmax #0409118f,0 6px 26px #030508}
+.score{overflow-x:auto}
+.score h4{color:var(--team);text-align:left;font-size:22px;margin-bottom:4px}
+.score + .score{margin-top:20px}
+.score table{width:100%;border-spacing:0;border-collapse:collapse;white-space:nowrap;font-size:14px}
+.score td,.score th{border-bottom:1px solid #6963586b;text-align:center;padding:7px 10px}
+.score th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c5b897;font-weight:500}
+.score td:first-child,.score th:first-child{text-align:left;width:26%}
+.score td:last-child{width:185px}
+.score .portrait{width:34px;margin-right:10px;vertical-align:middle}
+.score td span+span{display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.score .slots{margin-top:0;justify-content:center}
+.score .you{background:#e2d29912;color:var(--gold)}
+#store{display:flex;flex-direction:column;gap:12px;height:min(740px,90vh)}
+#store .row>div,#goods b,#owned button{color:var(--gold)}
+#store .row>div{margin-left:auto;font-size:16px}
+#store .row button{padding:3px}
+#filters{gap:10px;border-bottom:1px solid var(--thin);flex-wrap:wrap}
+#filters button{min-width:76px;padding:8px;color:#bfbfbf}
+#filters .current{border-bottom:2px solid var(--gold);color:var(--gold)}
+#goods{min-height:100px;flex:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:auto;scrollbar-color:#9e844f #0d1218;scrollbar-width:thin;align-content:start}
+#goods button,#owned>*{background:#0b1119;border:1px solid #3d4345}
+#goods button{padding:9px;justify-content:flex-start;text-align:left;color:#b8c0c6;font-size:12px;min-height:72px;gap:7px;line-height:1.37}
+#goods .itemicon,#owned .itemicon{width:36px}
+#goods strong{color:#ede1c4;font-weight:500;font-size:14px}
+#goods b{margin-left:auto}
+#goods .locked{opacity:.65}
+#goods .have b{color:#8ff6c5}
+#goods button:hover,#owned button:hover{border-color:#c4a46b}
+.owned{border-top:1px solid var(--thin);padding-top:12px;gap:12px;font-size:12px;color:#a2b4be}
+#owned{gap:7px}
+#owned>*{min-width:0;height:48px;flex:1;font-size:13px}
+@media(max-width:1260px){
+ .legend{display:none}.dock{gap:12px;padding:12px;width:auto}.face{width:56px;height:56px}.gauges{width:127px}.ability .glyph{width:43px;height:43px}.ability svg{width:24px}.wallet{width:134px}.ability button{bottom:calc(100% + 4px)}
+ #buynow{bottom:142px}
+}
+@media(max-width:1010px){
+ .dock{left:14px;transform:none}.mapbox{right:10px}.powers{gap:5px}#mini{width:138px}
+ #goods{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:790px){
+ .dock{transform:scale(.8);transform-origin:bottom left}.ingame-tools{top:6px;right:8px}#allies{transform:scale(.75);transform-origin:top left}#mini{width:118px}.mapbox{bottom:100px}#feed{top:55px}
+ #goods{grid-template-columns:1fr}.score table{font-size:12px}#owned .itemicon{display:none}
+}
+@media(max-height:800px){
+ body[data-screen=ended]{--bar:0px}
+ body[data-screen=ended] header,body[data-screen=ended] footer{display:none}
+ body[data-screen=ended] main{bottom:0;padding-block:10px}
+ .results h2{font-size:38px;margin:4px 0 10px}
+ .results .panel{padding:12px 22px}.results .score td,.results .score th{padding:5px 8px}
+ .results .actions{margin-top:12px}.results .actions button{height:44px}
+ .score + .score{margin-top:10px}
+}

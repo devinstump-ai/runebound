@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 859 143">
+ <defs>
+ <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#ffe6a7"/><stop offset=".12" stop-color="#fff2ca"/><stop offset=".34" stop-color="#f6d690"/>
+  <stop offset=".48" stop-color="#e7b65e"/><stop offset=".51" stop-color="#ffdf8b"/><stop offset=".78" stop-color="#bb7531"/><stop offset="1" stop-color="#f7ca77"/>
+ </linearGradient>
+ <filter id="metal" x="-4%" y="-5%" width="108%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="grain"/>
+   <feColorMatrix in="grain" type="saturate" values="0" result="grey"/>
+   <feComposite in="grey" in2="SourceGraphic" operator="in" result="noise"/>
+   <feBlend in="SourceGraphic" in2="noise" mode="multiply"/>
+ </filter>
+ <path id="word" fill-rule="evenodd" d="
+ M4 6H57L81 14 91 27V47L79 60 62 66 89 101 112 128 83 116 39 61H50L65 53 71 43V30L65 20 53 15H34V107L44 115 3 132 14 115V14Z
+ M99 21H139L129 29V87L138 99 153 102 167 97 173 88V29L163 21H195L185 29V89L172 105 151 113 127 109 110 94V29Z
+ M198 21H227L277 81V29L266 21H299L288 29V116L220 42V103L232 111H199L209 103V30Z
+ M303 21H379L382 43 367 30H332V59H357L366 50V77L357 68H332V102H368L385 86 380 111H303L313 103V29Z
+ M391 21H447L463 28 470 38V49L463 57 452 62 468 68 476 78V94L464 106 446 111H391L401 103V29Z
+ M420 30V58H437L448 51 451 45 448 36 438 30Z M420 67V102H438L451 96 456 87 453 76 440 67Z
+ M488 39 504 25 523 19 546 20 567 30 580 49 583 67 579 87 565 104 542 113 522 113 500 106 485 89 480 69 481 54Z
+ M512 36 504 50 502 66 505 84 514 97 530 104 545 102 555 93 561 79 562 63 558 46 550 34 534 28 522 29Z
+ M586 21H626L616 29V87L625 99 640 102 654 97 660 88V29L650 21H682L672 29V89L659 105 638 113 614 109 597 94V29Z
+ M685 21H714L764 81V29L753 21H786L775 29V116L707 42V103L719 111H686L696 103V30Z
+ " />
+ <path id="end" fill-rule="evenodd" d="M787 6H830L854 12 875 28 885 48V73L875 94 855 108 833 115H818L829 133 787 115 797 107V14Z M818 15V105H830L847 99 860 85 864 66 861 42 850 26 832 15Z"/>
+ <g id="letters" transform="translate(4 3) scale(.96 1)"><use href="#word"/><use href="#end"/></g>
+ </defs>
+ <use href="#letters" stroke="#271705" stroke-width="6" transform="translate(0 3)"/>
+ <use href="#letters" stroke="#946037" stroke-width="2" fill="#936134" transform="translate(0 2.8)"/>
+ <use href="#letters" stroke="#ffe0a0" stroke-width="1.7" fill="url(#leaf)" stroke-linejoin="bevel"/>
+ <use href="#letters" opacity=".29" fill="url(#leaf)" filter="url(#metal)"/>
+</svg>

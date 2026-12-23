@@ -1,0 +1,12 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV HOST=0.0.0.0 PORT=2567 SERVE_SOURCE=1 TRANSPORT=websocket NODE_PATH=/app/vendor
+COPY package.json index.html ./
+COPY server/ server/
+COPY shared/ shared/
+COPY client/ client/
+COPY vendor/ vendor/
+COPY public/ public/
+USER node
+EXPOSE 2567
+CMD ["node","server/index.ts"]

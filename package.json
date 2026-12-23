@@ -1,0 +1,33 @@
+{
+  "name": "runebound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "dev": "node tools/local.mjs",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "node tests/browsers.mjs && node tests/kingdom-browser.mjs",
+    "test:performance": "node tests/performance.mjs",
+    "verify": "node tools/check-online.mjs"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.16.0",
+    "@colyseus/ws-transport": "^0.16.0",
+    "@colyseus/schema": "^3.0.0",
+    "colyseus.js": "^0.16.0",
+    "faye-websocket": "0.11.4",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "playwright": "^1.56.0"
+  }
+}
