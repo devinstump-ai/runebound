@@ -1,5 +1,7 @@
 # RUNEBOUND
 
+[Play RUNEBOUND in your browser](https://runebound-lvs2.onrender.com) · [How to play](#controls)
+
 A desktop browser action MOBA for two or six players. Pick Vanguard, Berserker, Ranger, Arcanist, Shade or Warden. Escort your minions, break the towers and destroy the enemy core. Equipment and levels reset each match.
 
 | Arena | Rules | Target length |
@@ -48,7 +50,7 @@ The Node process serves both the built site and multiplayer connections. Keep on
 
 1. Connect this GitHub repository to a [Render Web Service](https://render.com/docs/web-services). Choose the Node runtime, Free instance and one instance.
 2. Set the build command to `npm install --include=dev && npm run build`, start command to `npm start` and health check path to `/healthz`.
-3. Set `NODE_VERSION=24.24.0`, `HOST=0.0.0.0` and `TRANSPORT=colyseus`. Leave `PORT` to Render. The server reads Render's public URL automatically. For a custom domain set `ORIGIN` to the exact HTTPS origin, such as `https://game.example.org`. Leave `SERVE_SOURCE` unset.
+3. Set `NODE_VERSION=24`, `HOST=0.0.0.0` and `TRANSPORT=colyseus`. Leave `PORT` to Render. The server reads Render's public URL automatically. For a custom domain set `ORIGIN` to the exact HTTPS origin, such as `https://game.example.org`. Leave `SERVE_SOURCE` unset.
 4. After deployment, open the assigned HTTPS address and check `/healthz` for a healthy transport. From a checkout with dependencies installed, run `npm run verify -- https://YOUR-SERVICE.onrender.com` against your service. This opens two temporary guest sessions and checks an invite, movement and shielding. Finish the check with browsers on two different networks.
 
 Render's [free service](https://render.com/docs/free) can sleep after 15 idle minutes. Allow time for a cold start. Redeploys and restarts end in-memory matches. For containers, the default `Dockerfile` builds the installed stack. `Dockerfile.playtest` runs the bundled source path. See `.env.example` for process environment settings.

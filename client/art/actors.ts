@@ -263,7 +263,7 @@ export function drawHero(c:Ctx,id:HeroId,x:number,y:number,scale=3,angle=0.3,now
 
 function militia(b:Brush,team:number,variant:string,step:number,up:boolean,attack:boolean) {
   const [d,c,f,l,e]=crests[team]
-  const p={...inkFor('vanguard'),d,c,f,l,e}
+  const p:Ink={...inkFor('vanguard'),d,c,f,l,e}
   const caster=variant==='caster', engine=variant==='siege'
   const walk=step===1?1:step===3?-1:0
   if(engine) {

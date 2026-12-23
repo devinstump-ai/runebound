@@ -7,3 +7,14 @@ try {
 } finally {
   await game.stop()
 }
+
+// A rolling deploy can also probe the existing public release from the build
+// machine. The first deployment has no live predecessor, so this is advisory.
+const publicUrl = process.env.RENDER_EXTERNAL_URL
+if (publicUrl && publicUrl.startsWith('https://')) {
+  try {
+    await verify(publicUrl)
+  } catch (error) {
+    console.warn('Previous release unavailable for public test:', error.message)
+  }
+}
